@@ -1,59 +1,147 @@
-# FlightProject
+# Flight Tracker Dashboard
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.24.
+A simple flight tracking app that shows where flights are on a live map. You can see all active, delayed, and arrived flights at once, click on any flight to see where it's headed, and filter by airline, status, or airport. It's built with Angular and uses Leaflet maps to make everything interactive.
 
-## Development server
+The app covers 30 flights across India and a few international routes — airlines like Air India, IndiGo, SpiceJet, and Vistara flying to cities like Delhi, Mumbai, Bengaluru, and even London, Dubai, and Singapore.
 
-To start a local development server, run:
+---
+
+## Features
+
+### Interactive Flight Map
+- Displays all flights as colour-coded plane icons on an OpenStreetMap base layer
+  - **Green** — Active
+  - **Orange** — Delayed
+  - **Blue** — Arrived
+- Click any flight icon to draw a **dashed route line** from the plane's current position to its destination airport
+- Map auto-zooms to the selected flight on click
+- Clicking a different flight clears the previous route and draws the new one
+
+### Flight Details Panel
+- Clicking a flight icon opens a **popup** showing:
+  - Flight Number & Callsign
+  - Origin & Destination airports
+  - Current Status
+  - Aircraft Type
+  - Departure & Arrival times
+- A **details panel** alongside the map also updates with the selected flight's full information
+
+### Search & Filter
+- Filter flights by any combination of:
+  - Callsign (text search)
+  - Status (Active / Delayed / Arrived)
+  - Origin Airport (text search)
+  - Destination Airport (text search)
+- **Submit** applies the filter — matching flights remain on the map and their full origin→destination routes are drawn simultaneously
+- **Clear** resets all fields and restores the map to its initial state (all 30 flights, no route lines)
+
+### Statistics Cards
+Live counts at the top of the dashboard:
+- Total Flights
+- Active Flights
+- Delayed Flights
+- Arrived Flights
+
+---
+
+## Tech Stack
+
+| Layer | Technology |
+|-------|-----------|
+| Framework | Angular 19 (standalone components) |
+| Map | Leaflet 1.9.4 + OpenStreetMap tiles |
+| UI / Styling | Bootstrap 5.3 |
+| Reactive Forms | Angular `ReactiveFormsModule` |
+| Data | Static JSON (`public/assets/data/flights.json`) |
+| Language | TypeScript |
+
+---
+
+## Project Structure
+
+```
+src/
+└── app/
+    ├── header/                        # App header component
+    ├── componends/                    # Feature components
+    │   ├── flights-overview/          # Main dashboard (stats + map + filter)
+    │   ├── flight-map/                # Leaflet map with markers & routes
+    │   ├── flight-details/            # Selected flight detail panel
+    │   └── search-filter/             # Filter form (callsign, status, airports)
+    ├── services/
+    │   └── services.service.ts        # HTTP service — loads flights.json
+    └── app.routes.ts                  # Routes: /fo (dashboard), /fm (map only)
+
+public/
+└── assets/
+    └── data/
+        └── flights.json               # 30 flights with coordinates
+```
+
+---
+
+## Flight Data Schema
+
+Each flight object in `flights.json`:
+
+```json
+{
+  "id": 1,
+  "flightNumber": "AI101",
+  "callsign": "AIRINDIA101",
+  "aircraftType": "Airbus A320",
+  "origin": "HYD",
+  "destination": "DEL",
+  "status": "Active",
+  "departureTime": "06:15",
+  "arrivalTime": "08:30",
+  "lat": 23.46,
+  "lng": 77.70,
+  "originLat": 17.2313,
+  "originLng": 78.4298,
+  "destLat": 28.5665,
+  "destLng": 77.1031
+}
+```
+
+
+---
+
+
+
+## Getting Started
+
+### Prerequisites
+- Node.js 18+
+- Angular CLI 19
+
+### Install dependencies
+
+```bash
+npm install
+```
+
+### Run development server
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Open `http://localhost:4200` in your browser. The app loads the **Flights Overview** dashboard by default.
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+### Build for production
 
 ```bash
 ng build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Output is placed in `dist/flight-project/`.
 
-## Running unit tests
+---
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+## Routes
 
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+| Path | Component | Description |
+|------|-----------|-------------|
+| `/` | Redirects to `/flight` | Default redirect |
+| `/flight` | `FlightsOverviewComponent` | Full dashboard (stats, map, filter, details) |
