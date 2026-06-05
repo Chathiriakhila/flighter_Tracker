@@ -1,0 +1,42 @@
+<app-header></app-header>
+
+<div class="cards-container">
+  <div class="card">
+    <span class="label">Total Flights</span>
+    <span class="count">{{ total }}</span>
+  </div>
+  <div class="card active">
+    <span class="label">Active Flights</span>
+    <span class="count">{{ active }}</span>
+  </div>
+  <div class="card delayed">
+    <span class="label">Delayed Flights</span>
+    <span class="count">{{ delayed }}</span>
+  </div>
+  <div class="card arrived">
+    <span class="label">Arrived Flights</span>
+    <span class="count">{{ arrived }}</span>
+  </div>
+</div>
+
+<app-search-filter (filtered)="onFiltered($event)" (cleared)="onCleared()"></app-search-filter>
+
+<div class="map-layout">
+  <app-flight-map
+    [flights]="filteredFlights"
+    [filterApplied]="filterApplied"
+    (flightSelected)="onFlightSelected($event)">
+  </app-flight-map>
+
+  <div class="flight-details" *ngIf="selectedFlight">
+    <h3>Flight Details</h3>
+    <div class="detail-row"><span class="detail-label">Flight Number</span><span class="detail-value">{{ selectedFlight.flightNumber }}</span></div>
+    <div class="detail-row"><span class="detail-label">Callsign</span><span class="detail-value">{{ selectedFlight.callsign }}</span></div>
+    <div class="detail-row"><span class="detail-label">Aircraft Type</span><span class="detail-value">{{ selectedFlight.aircraftType }}</span></div>
+    <div class="detail-row"><span class="detail-label">Origin</span><span class="detail-value">{{ selectedFlight.origin }}</span></div>
+    <div class="detail-row"><span class="detail-label">Destination</span><span class="detail-value">{{ selectedFlight.destination }}</span></div>
+    <div class="detail-row"><span class="detail-label">Current Status</span><span class="detail-value status-{{ selectedFlight.status | lowercase }}">{{ selectedFlight.status }}</span></div>
+    <div class="detail-row"><span class="detail-label">Departure Time</span><span class="detail-value">{{ selectedFlight.departureTime }}</span></div>
+    <div class="detail-row"><span class="detail-label">Arrival Time</span><span class="detail-value">{{ selectedFlight.arrivalTime }}</span></div>
+  </div>
+</div>

@@ -1,0 +1,28 @@
+<div class="card" *ngIf="fltdetails">
+  <div class="card-header">
+    <span class="flight-number">{{fltdetails.flightNumber}}</span>
+    <span class="status" [class]="fltdetails.status.toLowerCase()">{{fltdetails.status}}</span>
+  </div>
+  <div class="card-body">
+    <div class="route">{{fltdetails.origin}} → {{fltdetails.destination}}</div>
+    <div class="row">
+      <div class="field">
+        <span class="label">Aircraft</span>
+        <span>{{fltdetails.aircraftType}}</span>
+      </div>
+      <div class="field">
+        <span class="label">Callsign</span>
+        <span>{{fltdetails.callsign}}</span>
+      </div>
+      <div class="field">
+        <span class="label">Departure</span>
+        <span>{{fltdetails.departureTime}}</span>
+      </div>
+      <div class="field">
+        <span class="label">Arrival</span>
+        <span>{{fltdetails.arrivalTime}}</span>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="empty" *ngIf="!fltdetails">Select a flight on the map</div>

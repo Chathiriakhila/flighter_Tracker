@@ -1,0 +1,30 @@
+<form [formGroup]="userform" (ngSubmit)="submit()" class="card p-3 shadow-sm">
+  <div class="row g-2 align-items-end">
+    <div class="col-md-3">
+      <label class="form-label">Search</label>
+      <input type="text" class="form-control" formControlName="Callsign" placeholder="Search by Callsign">
+    </div>
+    <div class="col-md-3">
+      <label class="form-label">Status</label>
+      <select class="form-select" formControlName="status">
+        <option value="">Filter by Status</option>
+        <option value="Active">Active</option>
+        <option value="Delayed">Delayed</option>
+        <option value="Arrived">Arrived</option>
+      </select>
+    </div>
+    <div class="col-md-3">
+      <label class="form-label">Origin Airport</label>
+      <input type="text" class="form-control" formControlName="originAirport" placeholder="Origin Airport">
+    </div>
+    <div class="col-md-3">
+      <label class="form-label">Destination Airport</label>
+      <input type="text" class="form-control" formControlName="destinationAirport" placeholder="Destination Airport">
+    </div>
+    <div class="col-12 d-flex justify-content-end gap-2 mt-2">
+      <button type="button" class="btn btn-secondary px-4" (click)="clear()">Clear</button>
+      <button type="submit" class="btn btn-primary px-4">Search</button>
+    </div>
+  </div>
+</form>
+
